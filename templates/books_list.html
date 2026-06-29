@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Books</h3>
+  <a class="btn btn-primary" href="{{ url_for('books_add') }}">Add Book</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for b in books %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author or '-' }}</td>
+        <td>₹{{ b.price }}</td>
+        <td>
+          {% if b.available %}
+            <span class="badge bg-success">Yes</span>
+          {% else %}
+            <span class="badge bg-danger">No</span>
+          {% endif %}
+        </td>
+        <td class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('books_edit', book_id=b.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('books_delete', book_id=b.id) }}" onsubmit="return confirm('Delete this book?')">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

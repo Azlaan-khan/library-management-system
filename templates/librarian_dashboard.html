@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Librarian Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Librarian Dashboard</h3>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Total Books</h5>
+      <div class="display-6">{{ books_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Total Members</h5>
+      <div class="display-6">{{ members_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Active Loans</h5>
+      <div class="display-6">{{ active_loans }}</div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4">
+<div class="d-flex gap-2">
+  <a class="btn btn-outline-primary" href="{{ url_for('books_list') }}">Manage Books</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('members_list') }}">Manage Members</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('loans_list') }}">Manage Loans</a>
+</div>
+{% endblock %}

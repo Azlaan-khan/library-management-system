@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Requests</title>
+</head>
+<body>
+    <h2>Book Requests</h2>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Member</th>
+            <th>Book</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for req in requests %}
+        <tr>
+            <td>{{ req.member.name }}</td>
+            <td>{{ req.book.title }}</td>
+            <td>{{ req.request_date }}</td>
+            <td>{{ req.status }}</td>
+            <td>
+                {% if req.status == "pending" %}
+                <form action="{{ url_for('requests_approve', req_id=req.id) }}" method="post" style="display:inline;">
+                    <button type="submit">Approve</button>
+                </form>
+                <form action="{{ url_for('requests_reject', req_id=req.id) }}" method="post" style="display:inline;">
+                    <button type="submit">Reject</button>
+                </form>
+                {% else %}
+                <em>No action</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('librarian_dashboard') }}">Back to Dashboard</a></p>
+</body>
+</html>

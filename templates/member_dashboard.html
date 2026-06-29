@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}Member Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Welcome, {{ current_user.username }}</h2>
+
+  <h4 class="mt-4">Issued Books</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Book Title</th>
+        <th>Issue Date</th>
+        <th>Due Date</th>
+        <th>Return Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for l in loans %}
+        {% set overdue = (l.return_date is none) and (l.due_date < current_date) %}
+        <tr>
+          <td>{{ l.book.title }}</td>
+          <td>{{ l.issue_date.strftime('%Y-%m-%d') }}</td>
+          <td>{{ l.due_date.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if l.return_date %}
+              {{ l.return_date.strftime('%Y-%m-%d') }}
+            {% else %}
+              Not Returned
+            {% endif %}
+          </td>
+          <td>
+            {% if l.return_date %}
+              <span class="badge bg-success">Returned</span>
+            {% elif overdue %}
+              <span class="badge bg-danger">Overdue</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">Issued</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5" class="text-center">No books issued yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

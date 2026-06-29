@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Loans{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Loans</h3>
+  <a class="btn btn-primary" href="{{ url_for('loans_issue') }}">Issue Book</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr>
+      <th>ID</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th><th>Action</th>
+    </tr></thead>
+    <tbody>
+      {% for l in loans %}
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.member.name }}</td>
+        <td>{{ l.book.title }}</td>
+        <td>{{ l.issue_date }}</td>
+        <td>{{ l.due_date }}</td>
+        <td>{{ l.return_date or '-' }}</td>
+        <td>₹{{ l.fine }}</td>
+        <td>
+          {% if not l.return_date %}
+          <form method="post" action="{{ url_for('loans_return', loan_id=l.id) }}" onsubmit="return confirm('Mark as returned?')">
+            <button class="btn btn-sm btn-outline-success">Return</button>
+          </form>
+          {% else %}
+            <span class="badge bg-secondary">Closed</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+<h2>Available Books</h2>
+<ul>
+  {% for book in books %}
+    <li>
+      {{ book.title }} by {{ book.author }}
+      {% if book.available %}
+        <form action="{{ url_for('request_book', book_id=book.id) }}" method="post">
+          <button type="submit">Request</button>
+        </form>
+      {% else %}
+        <em>Not available</em>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
